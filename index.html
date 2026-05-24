@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gitar Teorisi — Chord Chemistry ile Müzik</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:ital,wght@0,300;0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="src/css/style.css">
+</head>
+<body>
+  <nav class="nav" id="nav">
+    <div class="nav__logo">
+      <svg class="nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>
+      </svg>
+      Gitar Teorisi
+    </div>
+    <div class="nav__links" id="nav-links">
+      <a href="#theory" class="nav__link">Teori</a>
+      <a href="#exercises" class="nav__link">Egzersizler</a>
+      <a href="#fretboard" class="nav__link">Klavye</a>
+      <a href="#chords" class="nav__link">Akorlar</a>
+      <a href="#metronome" class="nav__link">Metronom</a>
+    </div>
+    <button class="nav__toggle" id="nav-toggle" aria-label="Menü">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <section class="hero" id="hero">
+    <canvas class="hero__canvas" id="hero-canvas"></canvas>
+    <div class="hero__content">
+      <p class="hero__eyebrow">Chord Chemistry'den İlham</p>
+      <h1 class="hero__title">Gitar Teorisi<br><span class="hero__accent">&amp; Egzersiz</span></h1>
+      <p class="hero__subtitle">Müzik teorisinin temellerini öğren, parmak bağımsızlığını geliştir ve gitarı derinlemesine kavra.</p>
+      <div class="hero__cta">
+        <a href="#theory" class="btn btn--primary">Teoriye Başla</a>
+        <a href="#exercises" class="btn btn--secondary">Egzersizler</a>
+      </div>
+    </div>
+    <div class="hero__scroll">
+      <span>Aşağı Kaydır</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+    </div>
+  </section>
+
+  <section class="section" id="theory">
+    <div class="container">
+      <div class="section__header">
+        <span class="section__tag">Teori</span>
+        <h2 class="section__title">Müzik Teorisi</h2>
+        <p class="section__desc">Gitarda müzik teorisinin temel yapı taşları — intervallardan akorlara, gamlardan ses yürüyüşüne.</p>
+      </div>
+      <div class="tabs" id="theory-tabs">
+        <div class="tabs__header">
+          <button class="tab-btn active" data-tab="intervals">İntervallar</button>
+          <button class="tab-btn" data-tab="scales">Gamlar</button>
+          <button class="tab-btn" data-tab="chords-theory">Akor Yapısı</button>
+          <button class="tab-btn" data-tab="voice-leading">Ses Yürüyüşü</button>
+        </div>
+
+        <div class="tab-content active" id="tab-intervals">
+          <div class="theory-card">
+            <h3>İntervallar</h3>
+            <p>İki nota arasındaki mesafeye <strong>interval</strong> denir. Tüm müzik teorisi intervalları anlamaktan geçer.</p>
+            <div class="beginner-box">
+              <div class="beginner-box__icon">★</div>
+              <div>
+                <h4>Yeni Başlayanlara Tavsiye</h4>
+                <p>İlk hedefin tablo ezberleme değil, <strong>kulakla tanıma</strong>. "Twinkle Twinkle" şarkısının ilk iki notası Majör 2nd, "Star Wars" teması Perfect 5th ile başlar. Her intervali tanıdık bir şarkıya bağla.</p>
+                <p>Pratikte: İki notalı intervalları gitarda çal ve sesini dinle. Hüzünlü mü? Major 3rd ya da Minor 3rd. Güçlü mü? Perfect 5th. Gergin mi? Tritone veya Minor 2nd.</p>
+              </div>
+            </div>
+            <div class="interval-table-wrapper">
+              <table class="interval-table">
+                <thead><tr><th>İnterval</th><th>Yarım Ton</th><th>Örnek (C'den)</th><th>Karakter</th></tr></thead>
+                <tbody>
+                  <tr><td>Minor 2nd (m2)</td><td>1</td><td>C → C#</td><td>Gerilimli, keskin</td></tr>
+                  <tr><td>Major 2nd (M2)</td><td>2</td><td>C → D</td><td>Adım, akıcı</td></tr>
+                  <tr><td>Minor 3rd (m3)</td><td>3</td><td>C → Eb</td><td>Hüzünlü, minör</td></tr>
+                  <tr><td>Major 3rd (M3)</td><td>4</td><td>C → E</td><td>Neşeli, majör</td></tr>
+                  <tr><td>Perfect 4th (P4)</td><td>5</td><td>C → F</td><td>Güçlü, dengeli</td></tr>
+                  <tr class="tritone"><td>Tritone (TT)</td><td>6</td><td>C → F#</td><td>Kaotik, gerilim</td></tr>
+                  <tr><td>Perfect 5th (P5)</td><td>7</td><td>C → G</td><td>Güçlü, kararlı</td></tr>
+                  <tr><td>Minor 6th (m6)</td><td>8</td><td>C → Ab</td><td>Duygusal</td></tr>
+                  <tr><td>Major 6th (M6)</td><td>9</td><td>C → A</td><td>Sıcak, açık</td></tr>
+                  <tr><td>Minor 7th (m7)</td><td>10</td><td>C → Bb</td><td>Dominant, gerilim</td></tr>
+                  <tr><td>Major 7th (M7)</td><td>11</td><td>C → B</td><td>Parlak, jazzy</td></tr>
+                  <tr><td>Octave (8)</td><td>12</td><td>C → C</td><td>Tam, kapalı</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="info-box">
+              <h4>Gitar'da İnterval Kalıpları</h4>
+              <p>Gitarda aynı interval, her telde aynı parmak kalıbıyla çalınabilir (G-B teli hariç +1 fret). Bu, gitarın en güçlü yönlerinden biridir — bir kalıbı öğren, her tonda kullan.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-content" id="tab-scales">
+          <div class="theory-card">
+            <h3>Gamlar</h3>
+            <p>Gamlar melodinin ve armoninin temelidir. Her gam kendine özgü bir karakter ve duygu taşır. <strong>W</strong> = tam ton, <strong>H</strong> = yarım ton.</p>
+            <div class="beginner-box">
+              <div class="beginner-box__icon">★</div>
+              <div>
+                <h4>Nereden Başlamalısın?</h4>
+                <p><strong>1. adım — Pentatonik Minör:</strong> 5 nota, kolay parmak kalıbı, hemen doğaçlama yapabilirsin. A minör pentatonik 5. pozisyon ile başla (5. fret).</p>
+                <p><strong>2. adım — Doğal Minör:</strong> Pentatoniğe 2 nota ekle (2. ve b6. derece), daha geniş bir palet.</p>
+                <p><strong>3. adım — Majör Gam:</strong> Neşeli karakteri hisset. Aynı notalar, farklı başlangıç noktası = farklı his.</p>
+                <p>Modlara geçmek için acele etme. Önce 3 gamı içselleştir, kulağın otomatik tanısın.</p>
+              </div>
+            </div>
+            <div class="scale-cards">
+              <div class="scale-card">
+                <div class="scale-card__header major">
+                  <h4>Majör Gam</h4><span class="scale-formula">W W H W W W H</span>
+                </div>
+                <div class="scale-card__body">
+                  <p>Neşeli, aydınlık karakter. Batı müziğinin temel gamı.</p>
+                  <div class="scale-degrees">
+                    <span class="degree root">1</span><span class="degree">2</span>
+                    <span class="degree third">3</span><span class="degree">4</span>
+                    <span class="degree fifth">5</span><span class="degree">6</span>
+                    <span class="degree seventh">7</span>
+                  </div>
+                  <code class="tab-display">C Majör: C D E F G A B C</code>
+                </div>
+              </div>
+              <div class="scale-card">
+                <div class="scale-card__header minor">
+                  <h4>Doğal Minör</h4><span class="scale-formula">W H W W H W W</span>
+                </div>
+                <div class="scale-card__body">
+                  <p>Hüzünlü, dramatik. Rock ve blues'un favori gamı.</p>
+                  <div class="scale-degrees">
+                    <span class="degree root">1</span><span class="degree">2</span>
+                    <span class="degree third flat">b3</span><span class="degree">4</span>
+                    <span class="degree fifth">5</span><span class="degree flat">b6</span>
+                    <span class="degree flat">b7</span>
+                  </div>
+                  <code class="tab-display">A Minör: A B C D E F G A</code>
+                </div>
+              </div>
+              <div class="scale-card">
+                <div class="scale-card__header pentatonic">
+                  <h4>Pentatonik Minör</h4><span class="scale-formula">WH W W WH W</span>
+                </div>
+                <div class="scale-card__body">
+                  <p>5 sesli gam. Blues ve rock için vazgeçilmez başlangıç noktası.</p>
+                  <div class="scale-degrees">
+                    <span class="degree root">1</span><span class="degree third flat">b3</span>
+                    <span class="degree fifth">4</span><span class="degree">5</span>
+                    <span class="degree flat">b7</span>
+                  </div>
+                  <code class="tab-display">A Pentatonik: A C D E G A</code>
+                </div>
+              </div>
+              <div class="scale-card">
+                <div class="scale-card__header blues">
+                  <h4>Blues Gamı</h4><span class="scale-formula">WH W H H WH W</span>
+                </div>
+                <div class="scale-card__body">
+                  <p>Pentatoniğe "blue note" (#4/b5) eklenir. Blues'un kalbi.</p>
+                  <div class="scale-degrees">
+                    <span class="degree root">1</span><span class="degree third flat">b3</span>
+                    <span class="degree fifth">4</span><span class="degree flat">#4</span>
+                    <span class="degree">5</span><span class="degree flat">b7</span>
+                  </div>
+                  <code class="tab-display">A Blues: A C D D# E G A</code>
+                </div>
+              </div>
+            </div>
+            <div class="modes-section">
+              <h4>Modlar (Modes)</h4>
+              <p>Majör gamın 7 derecesinin herbiri, farklı bir başlangıç noktasıyla kendi karakterine sahip bir mod oluşturur.</p>
+              <div class="modes-grid">
+                <div class="mode-item"><span class="mode-name">I — Ionian</span><span class="mode-char">Majör (parlak, neşeli)</span></div>
+                <div class="mode-item"><span class="mode-name">II — Dorian</span><span class="mode-char">Minor + M6 (cool, jazzy)</span></div>
+                <div class="mode-item"><span class="mode-name">III — Phrygian</span><span class="mode-char">Minor + b2 (İspanyol, dramatik)</span></div>
+                <div class="mode-item"><span class="mode-name">IV — Lydian</span><span class="mode-char">Majör + #4 (uçucu, parlak)</span></div>
+                <div class="mode-item"><span class="mode-name">V — Mixolydian</span><span class="mode-char">Majör + b7 (blues-rock)</span></div>
+                <div class="mode-item"><span class="mode-name">VI — Aeolian</span><span class="mode-char">Doğal Minör</span></div>
+                <div class="mode-item"><span class="mode-name">VII — Locrian</span><span class="mode-char">b5 + b2 (en karanlık)</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-content" id="tab-chords-theory">
+          <div class="theory-card">
+            <h3>Akor Yapısı</h3>
+            <p>Akorlar en az 3 sesin birlikte çalınmasıyla oluşur. Temel bileşenlerini ve nasıl inşa edildiğini öğren.</p>
+            <div class="beginner-box">
+              <div class="beginner-box__icon">★</div>
+              <div>
+                <h4>Akor Formüllerini Anlamak</h4>
+                <p>Formüllerdeki sayılar gamın <strong>derecelerini</strong> gösterir. Majör gam: 1-2-3-4-5-6-7. Majör akor = 1+3+5 (kök, majör 3., 5.). Minör akor = 1+b3+5 (3. derece yarım ton aşağı iner — bu tek fark hüznü yaratır).</p>
+                <p>Yeni başlayanlar için: "b" = bemol = bir yarım ton aşağı. Majör akor → minör akor yapmak için sadece 1 parmağı bir fret aşağı kaydır. Gitarda dene: E akorundan Em'e geçiş.</p>
+              </div>
+            </div>
+            <div class="chord-theory-grid">
+              <div class="chord-type-card">
+                <h4>Triadlar (3 Ses)</h4>
+                <table class="chord-formula-table">
+                  <tr><td>Majör</td><td><code>1 — 3 — 5</code></td><td class="sound-char">Neşeli</td></tr>
+                  <tr><td>Minör</td><td><code>1 — b3 — 5</code></td><td class="sound-char">Hüzünlü</td></tr>
+                  <tr><td>Diminished</td><td><code>1 — b3 — b5</code></td><td class="sound-char">Gergin</td></tr>
+                  <tr><td>Augmented</td><td><code>1 — 3 — #5</code></td><td class="sound-char">Uçucu</td></tr>
+                </table>
+              </div>
+              <div class="chord-type-card">
+                <h4>Yedili Akorlar (4 Ses)</h4>
+                <table class="chord-formula-table">
+                  <tr><td>Major 7</td><td><code>1 — 3 — 5 — 7</code></td><td class="sound-char">Sıcak, jazzy</td></tr>
+                  <tr><td>Dominant 7</td><td><code>1 — 3 — 5 — b7</code></td><td class="sound-char">Gerilimli</td></tr>
+                  <tr><td>Minor 7</td><td><code>1 — b3 — 5 — b7</code></td><td class="sound-char">Melankolik</td></tr>
+                  <tr><td>Minor 7b5</td><td><code>1 — b3 — b5 — b7</code></td><td class="sound-char">Karanlık</td></tr>
+                  <tr><td>Diminished 7</td><td><code>1 — b3 — b5 — bb7</code></td><td class="sound-char">Dramatik</td></tr>
+                </table>
+              </div>
+              <div class="chord-type-card full">
+                <h4>Drop 2 Voicings</h4>
+                <p>4 sesli bir akordan 2. sesi (yukarıdan) bir oktav aşağı indirerek elde edilir. Gitarda çalmak için son derece pratiktir ve Ted Greene'in en çok kullandığı tekniklerden biridir.</p>
+                <div class="voicing-example">
+                  <div class="voicing-step">
+                    <span class="step-label">Kapalı Düzen</span>
+                    <div class="voice-notes">
+                      <span class="voice soprano">7 (B) — soprano</span>
+                      <span class="voice alto">5 (G) — alto</span>
+                      <span class="voice tenor">3 (E) — tenor</span>
+                      <span class="voice bass">1 (C) — bas</span>
+                    </div>
+                  </div>
+                  <div class="arrow-big">→</div>
+                  <div class="voicing-step">
+                    <span class="step-label">Drop 2</span>
+                    <div class="voice-notes">
+                      <span class="voice soprano">7 (B)</span>
+                      <span class="voice alto">3 (E)</span>
+                      <span class="voice tenor">1 (C)</span>
+                      <span class="voice bass drop2">5 (G) ↓ oktav</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-content" id="tab-voice-leading">
+          <div class="theory-card">
+            <h3>Ses Yürüyüşü (Voice Leading)</h3>
+            <p>Bir akordan diğerine geçerken seslerin en az hareketle, en pürüzsüz şekilde akması sanatıdır. Ted Greene'in en çok vurguladığı konulardan biridir.</p>
+            <div class="beginner-box">
+              <div class="beginner-box__icon">★</div>
+              <div>
+                <h4>Basit Başlangıç Noktası</h4>
+                <p>Ses yürüyüşü soyut geliyorsa şunu dene: Am → F → C → G progresyonunu çal. Sonra sadece 1. ve 2. teli çal (en ince iki tel). Bu iki tel akorlar boyunca nasıl hareket ediyor? Büyük atlamalar var mı, yoksa yanı yandaki nota mı geliyor?</p>
+                <p>İyi ses yürüyüşü = küçük adımlar. Bir akordan diğerine geçerken <strong>ortak sesi</strong> olan parmağını yerinde tut, sadece diğerlerini hareket ettir. Bu kadar.</p>
+              </div>
+            </div>
+            <div class="vl-principles">
+              <div class="vl-principle">
+                <div class="vl-icon">½→1</div>
+                <h4>Adım Hareketi</h4>
+                <p>Sesler mümkün olduğunda yarım (½) veya tam (1) ton adımlarla hareket etmeli. Büyük sıçramalar kaçınılmalı.</p>
+              </div>
+              <div class="vl-principle">
+                <div class="vl-icon">≡</div>
+                <h4>Ortak Sesler</h4>
+                <p>İki akor arasında ortak sesler tutulmalı. Bu, akorlar arası doğal bir bağ ve akış yaratır.</p>
+              </div>
+              <div class="vl-principle">
+                <div class="vl-icon">↑↓</div>
+                <h4>Zıt Hareket</h4>
+                <p>Bas aşağı giderken üst sesler yukarı giderse daha zengin, daha dengeli bir doku elde edilir.</p>
+              </div>
+              <div class="vl-principle">
+                <div class="vl-icon">II·V·I</div>
+                <h4>II-V-I Kadansı</h4>
+                <p>Cazın en temel hareketi. Dm7 → G7 → Cmaj7 zincirinde seslerin yarım ton adımlarla aktığına dikkat et.</p>
+              </div>
+            </div>
+            <div class="progression-example">
+              <h4>II-V-I Örneği — C Majör'de Ses Yürüyüşü</h4>
+              <div class="progression-chords">
+                <div class="prog-chord">
+                  <span class="prog-chord-name">Dm7</span>
+                  <div class="prog-voices">
+                    <span class="pv">C (b7)</span><span class="pv">A (5)</span>
+                    <span class="pv">F (b3)</span><span class="pv">D (R)</span>
+                  </div>
+                </div>
+                <div class="prog-arrow">→</div>
+                <div class="prog-chord">
+                  <span class="prog-chord-name">G7</span>
+                  <div class="prog-voices">
+                    <span class="pv moving">B (3) ←F</span><span class="pv">G (R)</span>
+                    <span class="pv moving">F (b7) ←A</span><span class="pv moving">G (R)</span>
+                  </div>
+                </div>
+                <div class="prog-arrow">→</div>
+                <div class="prog-chord">
+                  <span class="prog-chord-name">Cmaj7</span>
+                  <div class="prog-voices">
+                    <span class="pv moving">C (R) ←B</span><span class="pv">G (5)</span>
+                    <span class="pv moving">E (3) ←F</span><span class="pv">C (R)</span>
+                  </div>
+                </div>
+              </div>
+              <p class="progression-note">Altı çizili sesler akorlar arası hareketi gösterir. F→E ve B→C: her ikisi de yarım ton adım — mükemmel ses yürüyüşü.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="exercises">
+    <div class="container">
+      <div class="section__header">
+        <span class="section__tag">Pratik</span>
+        <h2 class="section__title">Parmak Egzersizleri</h2>
+        <p class="section__desc">Günlük pratikle parmak bağımsızlığını, hızı ve doğruluğu geliştir. Her egzersizi yavaş başlayıp metronoma karşı kademeli olarak hızlandır.</p>
+      </div>
+
+      <div class="starter-guide">
+        <h3 class="starter-guide__title">Yeni Başlayanlar İçin Günlük Plan</h3>
+        <div class="starter-guide__steps">
+          <div class="starter-step">
+            <span class="starter-step__num">1</span>
+            <div>
+              <strong>Isınma (5 dk)</strong>
+              <p>Egzersizlere başlamadan önce parmaklarını ve bileğini ısıt. Parmak açma-kapama, bilek döndürme. Soğuk kasla çalışma yaralanmaya davet eder.</p>
+            </div>
+          </div>
+          <div class="starter-step">
+            <span class="starter-step__num">2</span>
+            <div>
+              <strong>Kromatik (10 dk)</strong>
+              <p>01 ve 07 numaralı egzersizlerle başla. BPM'i düşük tut (50-60). Temiz ses, eşit güç, doğru parmak. Hız ikinci öncelik.</p>
+            </div>
+          </div>
+          <div class="starter-step">
+            <span class="starter-step__num">3</span>
+            <div>
+              <strong>Gam / Melodi (10 dk)</strong>
+              <p>04 numaralı pentatonik egzersizini çal. Gitarın boyunca yukarı-aşağı git. Bir şarkı ezgisini kulaktan bul.</p>
+            </div>
+          </div>
+          <div class="starter-step">
+            <span class="starter-step__num">4</span>
+            <div>
+              <strong>Akor Geçişi (5 dk)</strong>
+              <p>06 numaralı egzersiz veya metronomdaki akor geçiş modunu aç. Önce 2 akor arasında geçiş yap, sonra 3-4'e çıkar.</p>
+            </div>
+          </div>
+        </div>
+        <p class="starter-guide__note">Günde 30 dakika tutarlı pratik, haftada 3 saatlik seyrek pratikten çok daha etkilidir. Ağrı hissedince dur.</p>
+      </div>
+
+      <div class="exercise-grid">
+
+        <div class="exercise-card">
+          <div class="exercise-card__header">
+            <div><span class="ex-number">01</span><h3>Kromatik Egzersiz</h3></div>
+            <div class="ex-meta"><span class="difficulty beginner">Başlangıç</span><span class="tempo">60–120 BPM</span></div>
+          </div>
+          <p class="ex-desc">Her parmağı sırayla kullanarak kromatik gam çal. Parmak bağımsızlığının temeli.</p>
+          <div class="tab-notation"><pre class="tab">e |--1--2--3--4--|--5--6--7--8--|
+B |--1--2--3--4--|--5--6--7--8--|
+G |--1--2--3--4--|--5--6--7--8--|
+D |--1--2--3--4--|--5--6--7--8--|
+A |--1--2--3--4--|--5--6--7--8--|
+E |--1--2--3--4--|--5--6--7--8--|</pre></div>
+          <div class="ex-tips"><h4>Önemli Noktalar</h4>
+            <ul>
+              <li>Her nota eşit güçte ve temiz basılmalı</li>
+              <li>Parmaklar telden fazla yükselmemeli (2–3 mm)</li>
+              <li>Geri gidiş: 4-3-2-1 sırasıyla çal</li>
+              <li>Metronoma karşı çalışmak şart</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="exercise-card">
+          <div class="exercise-card__header">
+            <div><span class="ex-number">02</span><h3>Spider Egzersizi</h3></div>
+            <div class="ex-meta"><span class="difficulty intermediate">Orta</span><span class="tempo">50–100 BPM</span></div>
+          </div>
+          <p class="ex-desc">Bitişik olmayan parmakları kullanarak bağımsızlık geliştir. Her kombinasyonu ayrı ayrı çalış.</p>
+          <div class="tab-notation"><pre class="tab">e |--1--3--2--4--|
+B |--1--3--2--4--|
+G |--1--3--2--4--|
+D |--1--3--2--4--|
+A |--1--3--2--4--|
+E |--1--3--2--4--|
+
+Varyasyonlar: 1-4-2-3 / 2-4-1-3 / 1-4-3-2</pre></div>
+          <div class="ex-tips"><h4>Önemli Noktalar</h4>
+            <ul>
+              <li>Kullanılmayan parmaklar telde baskıda kalmalı</li>
+              <li>Tüm kombinasyonları dene: 1-3, 1-4, 2-4</li>
+              <li>İlk hafta çok yavaş, ama doğru çal</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="exercise-card">
+          <div class="exercise-card__header">
+            <div><span class="ex-number">03</span><h3>Parmak Uzatma</h3></div>
+            <div class="ex-meta"><span class="difficulty intermediate">Orta</span><span class="tempo">40–80 BPM</span></div>
+          </div>
+          <p class="ex-desc">Çapraz egzersizle parmaklar arasındaki uzaklığı artır. Geniş voicing'ler için gerekli.</p>
+          <div class="tab-notation"><pre class="tab">e |-1-------------|
+B |---2-----------|
+G |-----3---------|
+D |-------4-------|
+A |---------5-----|
+E |-----------6---|
+
+Sonra ters: 6-5-4-3-2-1</pre></div>
+          <div class="ex-tips"><h4>Önemli Noktalar</h4>
+            <ul>
+              <li>Ağrı hissedersen hemen dur</li>
+              <li>Önce parmakları ısıt, sonra çalış</li>
+              <li>Kademeli olarak fret aralığını artır</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="exercise-card">
+          <div class="exercise-card__header">
+            <div><span class="ex-number">04</span><h3>Pentatonik Koşu</h3></div>
+            <div class="ex-meta"><span class="difficulty intermediate">Orta</span><span class="tempo">60–140 BPM</span></div>
+          </div>
+          <p class="ex-desc">A minör pentatonik 1. pozisyon. Gitar solosu için temel başlangıç noktası.</p>
+          <div class="tab-notation"><pre class="tab">e |-----5--8---|
+B |-----5--8---|
+G |-----5--7---|
+D |-----5--7---|
+A |-----5--7---|
+E |-----5--8---|
+
+Yukarı-aşağı, sonra 3'lü ve 4'lü gruplar</pre></div>
+          <div class="ex-tips"><h4>Önemli Noktalar</h4>
+            <ul>
+              <li>Tüm 5 pozisyonu öğren ve birleştir</li>
+              <li>Notalar arası string bends dene</li>
+              <li>Şarkı eşliğinde doğaçlama yap</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="exercise-card">
+          <div class="exercise-card__header">
+            <div><span class="ex-number">05</span><h3>Tril Egzersizi</h3></div>
+            <div class="ex-meta"><span class="difficulty advanced">İleri</span><span class="tempo">80–160 BPM</span></div>
+          </div>
+          <p class="ex-desc">Hızlı hammer-on ve pull-off kombinasyonları ile hız ve akıcılık geliştir.</p>
+          <div class="tab-notation"><pre class="tab">e |-5h7p5h7p5h7-|  (sürekli)
+B |-5h7p5h7p5h7-|
+G |-4h6p4h6p4h6-|
+D |-5h7p5h7p5h7-|
+
+h=hammer-on  p=pull-off</pre></div>
+          <div class="ex-tips"><h4>Önemli Noktalar</h4>
+            <ul>
+              <li>Sağ el yardımı olmadan nota çıkmalı</li>
+              <li>Her parmak çiftiyle çalış (1-2, 2-3, 3-4)</li>
+              <li>Kuvveti eşit dağıt</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="exercise-card">
+          <div class="exercise-card__header">
+            <div><span class="ex-number">06</span><h3>Akor Geçişleri</h3></div>
+            <div class="ex-meta"><span class="difficulty beginner">Başlangıç</span><span class="tempo">60–120 BPM</span></div>
+          </div>
+          <p class="ex-desc">II-V-I progresyonu üzerinden ses yürüyüşü prensibini uygula. Her geçiş pürüzsüz olmalı.</p>
+          <div class="tab-notation"><pre class="tab">Dm7     G7      Cmaj7
+x57565  3x3433  x32000
+
+4 vuruş her akor — ortak sesi
+tut, diğer parmakları hareket ettir</pre></div>
+          <div class="ex-tips"><h4>Önemli Noktalar</h4>
+            <ul>
+              <li>Ortak sesi bırakma, diğerlerini hareket ettir</li>
+              <li>Gözlerini kapat, parmak hafızası geliştir</li>
+              <li>Tempoyu yavaş yavaş artır</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="exercise-source-badge">
+          <span>Aşağıdaki egzersizler John Petrucci — Rock Discipline metoduna dayanmaktadır</span>
+        </div>
+
+        <div class="exercise-card">
+          <div class="exercise-card__header">
+            <div><span class="ex-number">07</span><h3>Permütasyon 1-3-2-4</h3></div>
+            <div class="ex-meta"><span class="difficulty beginner">Başlangıç</span><span class="tempo">40–100 BPM</span></div>
+          </div>
+          <p class="ex-desc">Kromatik gamın farklı bir sıralaması. 1-3-2-4 düzeni orta parmakları çapraz çalıştırarak parmak bağımsızlığını zorlar.</p>
+          <div class="tab-notation"><pre class="tab">e |--1--3--2--4--|--5--7--6--8--|
+B |--1--3--2--4--|--5--7--6--8--|
+G |--1--3--2--4--|--5--7--6--8--|
+D |--1--3--2--4--|--5--7--6--8--|
+A |--1--3--2--4--|--5--7--6--8--|
+E |--1--3--2--4--|--5--7--6--8--|</pre></div>
+          <div class="ex-tips"><h4>Önemli Noktalar</h4>
+            <ul>
+              <li>2. ve 3. parmakları bilinçli olarak kontrol et</li>
+              <li>Her telde 4 notayı eşit vuruşla çal</li>
+              <li>Geri dönüş: 4-2-3-1 sırasıyla</li>
+              <li>Petrucci 24 permütasyonun tamamını önerir</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="exercise-card">
+          <div class="exercise-card__header">
+            <div><span class="ex-number">08</span><h3>Permütasyon 1-4-2-3</h3></div>
+            <div class="ex-meta"><span class="difficulty intermediate">Orta</span><span class="tempo">40–90 BPM</span></div>
+          </div>
+          <p class="ex-desc">1. ve 4. parmağı birlikte aktive etmek zorlaştırır. Serçe parmak kontrolü için kritik bir egzersiz.</p>
+          <div class="tab-notation"><pre class="tab">e |--1--4--2--3--|--5--8--6--7--|
+B |--1--4--2--3--|--5--8--6--7--|
+G |--1--4--2--3--|--5--8--6--7--|
+D |--1--4--2--3--|--5--8--6--7--|
+A |--1--4--2--3--|--5--8--6--7--|
+E |--1--4--2--3--|--5--8--6--7--|</pre></div>
+          <div class="ex-tips"><h4>Önemli Noktalar</h4>
+            <ul>
+              <li>4. parmak (serçe) güçlenene kadar çok yavaş çal</li>
+              <li>1-4 atlayışında diğer parmaklar telde baskıda kalmalı</li>
+              <li>Bu permütasyon en zor gruplardan biridir</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="exercise-card">
+          <div class="exercise-card__header">
+            <div><span class="ex-number">09</span><h3>Permütasyon 2-1-4-3</h3></div>
+            <div class="ex-meta"><span class="difficulty intermediate">Orta</span><span class="tempo">40–90 BPM</span></div>
+          </div>
+          <p class="ex-desc">Tersine başlayarak beyin-parmak koordinasyonunu zorla. Monotonluğu kırmak için ideal varyasyon.</p>
+          <div class="tab-notation"><pre class="tab">e |--2--1--4--3--|--6--5--8--7--|
+B |--2--1--4--3--|--6--5--8--7--|
+G |--2--1--4--3--|--6--5--8--7--|
+D |--2--1--4--3--|--6--5--8--7--|
+A |--2--1--4--3--|--6--5--8--7--|
+E |--2--1--4--3--|--6--5--8--7--|</pre></div>
+          <div class="ex-tips"><h4>Önemli Noktalar</h4>
+            <ul>
+              <li>2. parmakla başlamak alışılmadık — sabır gerektirir</li>
+              <li>Her 4 nota grubunu bir birim olarak düşün</li>
+              <li>Aşağı-yukarı sırasıyla tüm telleri geç</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="exercise-card">
+          <div class="exercise-card__header">
+            <div><span class="ex-number">10</span><h3>Permütasyon 1-2-4-3</h3></div>
+            <div class="ex-meta"><span class="difficulty intermediate">Orta</span><span class="tempo">40–100 BPM</span></div>
+          </div>
+          <p class="ex-desc">3. ve 4. parmakların sırasının değişmesi, yüzük-serçe koordinasyonunu doğrudan hedefler.</p>
+          <div class="tab-notation"><pre class="tab">e |--1--2--4--3--|--5--6--8--7--|
+B |--1--2--4--3--|--5--6--8--7--|
+G |--1--2--4--3--|--5--6--8--7--|
+D |--1--2--4--3--|--5--6--8--7--|
+A |--1--2--4--3--|--5--6--8--7--|
+E |--1--2--4--3--|--5--6--8--7--|</pre></div>
+          <div class="ex-tips"><h4>Önemli Noktalar</h4>
+            <ul>
+              <li>4→3 geçişi yüzük ve serçeyi bağımsız hareket ettirmek demek</li>
+              <li>Bu geçişi izole ederek ayrıca pratik yap</li>
+              <li>Metronom olmadan önce zihinsel olarak sırayı say</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="exercise-card">
+          <div class="exercise-card__header">
+            <div><span class="ex-number">11</span><h3>Permütasyon 1-4-3-2</h3></div>
+            <div class="ex-meta"><span class="difficulty intermediate">Orta</span><span class="tempo">40–90 BPM</span></div>
+          </div>
+          <p class="ex-desc">1 ile başlayıp geri sayarak inen bir permütasyon. Koordinasyonu farklı bir açıdan zorlar.</p>
+          <div class="tab-notation"><pre class="tab">e |--1--4--3--2--|--5--8--7--6--|
+B |--1--4--3--2--|--5--8--7--6--|
+G |--1--4--3--2--|--5--8--7--6--|
+D |--1--4--3--2--|--5--8--7--6--|
+A |--1--4--3--2--|--5--8--7--6--|
+E |--1--4--3--2--|--5--8--7--6--|</pre></div>
+          <div class="ex-tips"><h4>Önemli Noktalar</h4>
+            <ul>
+              <li>1-4 atladıktan sonra 4-3-2 inişini düzgün yavaşlat</li>
+              <li>Tüm 24 permütasyonu not defterine yaz ve sırayla çalış</li>
+              <li>Günde 5-10 dakika yeterli — aşırı çalışma yaralamaya yol açar</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="exercise-card">
+          <div class="exercise-card__header">
+            <div><span class="ex-number">12</span><h3>Alternat Picking Tremolo</h3></div>
+            <div class="ex-meta"><span class="difficulty intermediate">Orta</span><span class="tempo">60–180 BPM</span></div>
+          </div>
+          <p class="ex-desc">Tek telde sürekli aşağı-yukarı vuruşla pick kontrolü ve hız geliştir. Petrucci'nin en temel sağ el egzersizi.</p>
+          <div class="tab-notation"><pre class="tab">e |--5--5--5--5--5--5--5--5--|
+  ↓  ↑  ↓  ↑  ↓  ↑  ↓  ↑
+
+2 nota grupla:
+e |--5--6--5--6--5--6--5--6--|
+  ↓  ↑  ↓  ↑  ↓  ↑  ↓  ↑</pre></div>
+          <div class="ex-tips"><h4>Önemli Noktalar</h4>
+            <ul>
+              <li>Pick hareketi küçük ve bilek merkezli olmalı</li>
+              <li>Aşağı ve yukarı vuruş eşit ses çıkarmalı</li>
+              <li>Gerginlik hissedince dur, el bileğini gevşet</li>
+              <li>Tüm 6 telde uygula, farklı freaklerden başla</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="exercise-card">
+          <div class="exercise-card__header">
+            <div><span class="ex-number">13</span><h3>Tel Atlama (String Skipping)</h3></div>
+            <div class="ex-meta"><span class="difficulty intermediate">Orta</span><span class="tempo">50–100 BPM</span></div>
+          </div>
+          <p class="ex-desc">Bitişik teller yerine araya tel bırakarak atla. Sağ el pick doğruluğunu ve sol el uzanımını geliştirir.</p>
+          <div class="tab-notation"><pre class="tab">e |------5--8--------5--8--|
+B |------------------------|
+G |--5--7--------5--7------|
+D |------------------------|
+A |------------------------|
+E |------------------------|
+
+Sonra: D-B, A-G, E-D kombinasyonlarını dene</pre></div>
+          <div class="ex-tips"><h4>Önemli Noktalar</h4>
+            <ul>
+              <li>Pick atlarken orta tele dokunma — kontrol kritik</li>
+              <li>Önce yavaş ve görsel olarak takip et</li>
+              <li>Petrucci bu egzersizi geniş arpej şekillerinde kullanır</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="exercise-card">
+          <div class="exercise-card__header">
+            <div><span class="ex-number">14</span><h3>Legato 4 Parmak Zinciri</h3></div>
+            <div class="ex-meta"><span class="difficulty intermediate">Orta</span><span class="tempo">50–120 BPM</span></div>
+          </div>
+          <p class="ex-desc">Sürekli hammer-on ve pull-off zinciriyle sağ el pick kullanmadan akıcılık kazan. Legato tekniğinin temeli.</p>
+          <div class="tab-notation"><pre class="tab">e |--5h6h7h8--8p7p6p5--|
+B |--5h6h7h8--8p7p6p5--|
+G |--4h5h6h7--7p6p5p4--|
+D |--5h6h7h8--8p7p6p5--|
+A |--5h6h7h8--8p7p6p5--|
+E |--5h6h7h8--8p7p6p5--|
+h=hammer-on  p=pull-off</pre></div>
+          <div class="ex-tips"><h4>Önemli Noktalar</h4>
+            <ul>
+              <li>Her nota pick olmadan net duyulmalı</li>
+              <li>Hammer-on parmak ucu ile sert ve hızlı vur</li>
+              <li>Pull-off'ta hafifçe aşağı çek, yukarı değil</li>
+              <li>Yalnızca ilk notayı pick'le, geri kalanı legato</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="exercise-card">
+          <div class="exercise-card__header">
+            <div><span class="ex-number">15</span><h3>3 Nota/Tel Gam Koşusu</h3></div>
+            <div class="ex-meta"><span class="difficulty advanced">İleri</span><span class="tempo">60–140 BPM</span></div>
+          </div>
+          <p class="ex-desc">Her telde tam 3 nota: Petrucci'nin tercihi. Akıcı hız için ideal — 16'lıkları 3'lü gruplarla çalmak büyülü bir akış yaratır.</p>
+          <div class="tab-notation"><pre class="tab">G Majör — 3 nota/tel:
+e |--3--5--7--|
+B |--3--5--7--|
+G |--4--5--7--|
+D |--3--5--7--|
+A |--3--5--7--|
+E |--3--5--7--|
+(Yukarı: E→e  /  Aşağı: e→E)</pre></div>
+          <div class="ex-tips"><h4>Önemli Noktalar</h4>
+            <ul>
+              <li>Her 3 notada bir tele geç — ritim düzgün kalmalı</li>
+              <li>Tel geçişinde alternat pick yönünü koru</li>
+              <li>Tüm modları ve tonaliteleri dene</li>
+              <li>Grupları 3'lü ve 4'lü vuruşlarla dene</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="exercise-card">
+          <div class="exercise-card__header">
+            <div><span class="ex-number">16</span><h3>Sweep Picking — 3 Telli Arpej</h3></div>
+            <div class="ex-meta"><span class="difficulty advanced">İleri</span><span class="tempo">40–100 BPM</span></div>
+          </div>
+          <p class="ex-desc">Tek bir süpürme hareketi (sweep) ile 3 teli art arda çal. Sağ ve sol elin mükemmel senkronizasyonunu gerektirir.</p>
+          <div class="tab-notation"><pre class="tab">Am arpej — 3 tel:
+e |--5-------5--|
+B |----5---5----|
+G |------5------|
+  (↓  sweep  ↑)
+
+Tam: 5. fret G-B-e, sonra geri</pre></div>
+          <div class="ex-tips"><h4>Önemli Noktalar</h4>
+            <ul>
+              <li>Sweep tek bir bilek hareketi — birden fazla vuruş değil</li>
+              <li>Sol el notaları art arda bırakmalı (legato gibi değil)</li>
+              <li>Önce çok yavaş, sonra hızlan — ilk hafta sadece 3 tel</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="exercise-card">
+          <div class="exercise-card__header">
+            <div><span class="ex-number">17</span><h3>Sweep Picking — 5 Telli Arpej</h3></div>
+            <div class="ex-meta"><span class="difficulty advanced">İleri</span><span class="tempo">40–90 BPM</span></div>
+          </div>
+          <p class="ex-desc">5 tel boyunca Am arpejini tek sweep hareketi. Tepe notada hammer-on/pull-off ekleyerek dönüşü pürüzsüzleştir.</p>
+          <div class="tab-notation"><pre class="tab">Am arpej — 5 tel:
+e |----------5h8p5--|
+B |--------5--------|
+G |------5----------|
+D |----7------------|
+A |--7--------------|
+   ↓ sweep →  ← sweep ↑</pre></div>
+          <div class="ex-tips"><h4>Önemli Noktalar</h4>
+            <ul>
+              <li>Tepe notada (8. fret) hammer-on ile geri dönüşü yumuşat</li>
+              <li>Her nota ayrı ve temiz duyulmalı — bulanıklık tempo fazladır</li>
+              <li>Majör, minör, dim7 arpejleri ayrı ayrı öğren</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="exercise-card">
+          <div class="exercise-card__header">
+            <div><span class="ex-number">18</span><h3>Tel Atlama + Legato Kombine</h3></div>
+            <div class="ex-meta"><span class="difficulty advanced">İleri</span><span class="tempo">40–80 BPM</span></div>
+          </div>
+          <p class="ex-desc">String skipping ile hammer-on/pull-off'u birleştir. Petrucci'nin karakteristik geniş ve akıcı lick'lerinin temeli.</p>
+          <div class="tab-notation"><pre class="tab">e |--5h8--------5h8--|
+G |------5h7--------|
+e |--5h8--------5h8--|
+  (1 tel atlayarak + legato)
+
+Varyasyon:
+e |--5h7h10-----------|
+D |----------5h7h10---|</pre></div>
+          <div class="ex-tips"><h4>Önemli Noktalar</h4>
+            <ul>
+              <li>Tel atlarken pick doğruluğu önce tek başına antren et</li>
+              <li>Legato kısmında ses seviyesi eşit kalmalı</li>
+              <li>Bu teknik hızlı arpeji + gam geçişlerinde görünür</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="exercise-card">
+          <div class="exercise-card__header">
+            <div><span class="ex-number">19</span><h3>İki El Tapping</h3></div>
+            <div class="ex-meta"><span class="difficulty advanced">İleri</span><span class="tempo">60–140 BPM</span></div>
+          </div>
+          <p class="ex-desc">Sağ el işaret parmağını tele vurarak (tap) ekstra notalar üret. Petrucci'nin en ikonik tekniklerinden biri.</p>
+          <div class="tab-notation"><pre class="tab">e |--T12p8p5h8p5h8--|  (sürekli)
+B |--T10p7p5h7p5h7--|
+
+T = sağ el işaret parmağı ile tap
+h = hammer-on   p = pull-off</pre></div>
+          <div class="ex-tips"><h4>Önemli Noktalar</h4>
+            <ul>
+              <li>Tap notası net ve eşit güçte basılmalı</li>
+              <li>Pull-off'ta parmağı aşağı doğru sert çek</li>
+              <li>Sol el 2 nota (p5-h8), sağ el 1 nota (T12) döngüsü</li>
+              <li>Önce yavaş, sol ve sağ eli ayrı ayrı pratik et</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="exercise-card">
+          <div class="exercise-card__header">
+            <div><span class="ex-number">20</span><h3>Economy Picking (Ekonomik Vuruş)</h3></div>
+            <div class="ex-meta"><span class="difficulty advanced">İleri</span><span class="tempo">60–130 BPM</span></div>
+          </div>
+          <p class="ex-desc">Tel geçişinde fazladan hareket kaydet: aşağı geçişte aşağı vuruş, yukarı geçişte yukarı vuruş kullan. Hızda büyük kazanım.</p>
+          <div class="tab-notation"><pre class="tab">e |--5--7--8--|  ↓  ↓↑ ↓
+B |--5--7--8--|  ↓  ↓↑ ↓
+G |--5--7--9--|  ↓  ↓↑ ↓
+D |--5--7--9--|  ↓  ↓↑ ↓
+(tel geçişinde vuruş yönü aynı kalır)</pre></div>
+          <div class="ex-tips"><h4>Önemli Noktalar</h4>
+            <ul>
+              <li>Alternat picking ile karıştırma — bilinçli seç</li>
+              <li>3 nota/tel gamlarla mükemmel uyum sağlar</li>
+              <li>Önce sadece 2 telde uygula, sonra genişlet</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="exercise-card">
+          <div class="exercise-card__header">
+            <div><span class="ex-number">21</span><h3>Pozisyon Kayması (Position Shift)</h3></div>
+            <div class="ex-meta"><span class="difficulty intermediate">Orta</span><span class="tempo">50–100 BPM</span></div>
+          </div>
+          <p class="ex-desc">Klavyenin farklı bölgelerine kayarken ritim ve ses kalitesini koru. Boyun boyunca özgürce dolaşmanın temeli.</p>
+          <div class="tab-notation"><pre class="tab">e |--1--2--3--4/5--6--7--8/9--10--11--12--|
+  (/ = kayma — başparmak önceden kayar)
+
+Tek tel pozisyon kaydırma:
+e |--5--7-/9--11--/12--14--|</pre></div>
+          <div class="ex-tips"><h4>Önemli Noktalar</h4>
+            <ul>
+              <li>Kaymadan önce başparmak yeni pozisyona gider</li>
+              <li>Kayma sırasında tel baskısını hafiflet, ama bırakma</li>
+              <li>Metronoma karşı kayma anında da ritim tutmalı</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="exercise-card">
+          <div class="exercise-card__header">
+            <div><span class="ex-number">22</span><h3>Sekans (Gam Dizileri)</h3></div>
+            <div class="ex-meta"><span class="difficulty advanced">İleri</span><span class="tempo">60–130 BPM</span></div>
+          </div>
+          <p class="ex-desc">Gam notalarını sırayla değil, gruplar halinde çal. 3'lü ve 4'lü sekanslar Petrucci'nin solo dilinin özüdür.</p>
+          <div class="tab-notation"><pre class="tab">G Majör — 3'lü sekans (3 ileri, 1 geri):
+e |--3--5--7--5--7--8--7--8--10--|
+  (her 3 nota: yukarı 3, geri 1)
+
+4'lü sekans:
+e |--3--5--7--8--5--7--8--10--|</pre></div>
+          <div class="ex-tips"><h4>Önemli Noktalar</h4>
+            <ul>
+              <li>Önce hangi gamı kullandığını bil — kör çalma</li>
+              <li>3'lü sekans: 1-2-3, 2-3-4, 3-4-5, 4-5-6...</li>
+              <li>4'lü sekans: 1-2-3-4, 2-3-4-5, 3-4-5-6...</li>
+              <li>Aynı sekansı farklı ritim gruplamalarıyla çal</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="section fretboard-section" id="fretboard">
+    <div class="container">
+      <div class="section__header">
+        <span class="section__tag">Araç</span>
+        <h2 class="section__title">İnteraktif Klavye</h2>
+        <p class="section__desc">Gam ve akor seslerini fretboard üzerinde görselleştir. Kök nota ve gam seçerek parmak pozisyonlarını keşfet.</p>
+      </div>
+      <div class="fretboard-controls">
+        <div class="control-group">
+          <label>Kök Nota</label>
+          <div class="note-btns" id="root-btns">
+            <button class="note-btn active" data-note="0">C</button>
+            <button class="note-btn" data-note="1">C#</button>
+            <button class="note-btn" data-note="2">D</button>
+            <button class="note-btn" data-note="3">Eb</button>
+            <button class="note-btn" data-note="4">E</button>
+            <button class="note-btn" data-note="5">F</button>
+            <button class="note-btn" data-note="6">F#</button>
+            <button class="note-btn" data-note="7">G</button>
+            <button class="note-btn" data-note="8">Ab</button>
+            <button class="note-btn" data-note="9">A</button>
+            <button class="note-btn" data-note="10">Bb</button>
+            <button class="note-btn" data-note="11">B</button>
+          </div>
+        </div>
+        <div class="control-group">
+          <label>Gam</label>
+          <div class="scale-btns" id="scale-btns">
+            <button class="scale-btn active" data-scale="major">Majör</button>
+            <button class="scale-btn" data-scale="minor">Minör</button>
+            <button class="scale-btn" data-scale="pentatonic_minor">Pentatonik</button>
+            <button class="scale-btn" data-scale="blues">Blues</button>
+            <button class="scale-btn" data-scale="dorian">Dorian</button>
+            <button class="scale-btn" data-scale="mixolydian">Mixolydian</button>
+          </div>
+        </div>
+        <div class="control-group">
+          <label>Etiket</label>
+          <div class="view-btns">
+            <button class="view-btn active" id="show-notes-btn">Nota İsimleri</button>
+            <button class="view-btn" id="show-degrees-btn">Derece</button>
+          </div>
+        </div>
+      </div>
+      <div class="fretboard-wrapper">
+        <canvas id="fretboard-canvas"></canvas>
+      </div>
+      <div class="fretboard-legend">
+        <div class="legend-item"><span class="legend-dot root-dot"></span>Kök (Root)</div>
+        <div class="legend-item"><span class="legend-dot third-dot"></span>3. Derece</div>
+        <div class="legend-item"><span class="legend-dot fifth-dot"></span>5. Derece</div>
+        <div class="legend-item"><span class="legend-dot other-dot"></span>Diğer Sesler</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="chords">
+    <div class="container">
+      <div class="section__header">
+        <span class="section__tag">Kütüphane</span>
+        <h2 class="section__title">Akor Kütüphanesi</h2>
+        <p class="section__desc">Temel akorlardan genişletilmiş voicing'lere. Her diyagramda nokta = parmak pozisyonu, X = çalınmaz, O = açık tel.</p>
+      </div>
+      <div class="chord-filter">
+        <button class="filter-btn active" data-filter="all">Tümü</button>
+        <button class="filter-btn" data-filter="major">Majör</button>
+        <button class="filter-btn" data-filter="minor">Minör</button>
+        <button class="filter-btn" data-filter="dom7">Dom 7</button>
+        <button class="filter-btn" data-filter="maj7">Maj 7</button>
+        <button class="filter-btn" data-filter="min7">Min 7</button>
+      </div>
+      <div class="chord-grid" id="chord-grid"></div>
+    </div>
+  </section>
+
+  <section class="section metronome-section" id="metronome">
+    <div class="container">
+      <div class="section__header">
+        <span class="section__tag">Araç</span>
+        <h2 class="section__title">Metronom</h2>
+        <p class="section__desc">Ritim duygunuzu geliştirmek için. Her zaman metronoma karşı çalın — başarının sırrı budur.</p>
+      </div>
+      <div class="metronome">
+        <div class="metro-display">
+          <div class="metro-bpm" id="metro-bpm">80</div>
+          <div class="metro-label">BPM</div>
+        </div>
+        <div class="metro-beats" id="metro-beats">
+          <div class="beat" data-beat="0"></div>
+          <div class="beat" data-beat="1"></div>
+          <div class="beat" data-beat="2"></div>
+          <div class="beat" data-beat="3"></div>
+        </div>
+        <div class="metro-slider">
+          <span>40</span>
+          <input type="range" id="bpm-slider" min="40" max="220" value="80" class="slider">
+          <span>220</span>
+        </div>
+        <div class="metro-controls">
+          <button class="btn btn--secondary metro-btn" id="metro-slower">−5</button>
+          <button class="btn btn--primary metro-btn metro-play" id="metro-play">&#9654; Başlat</button>
+          <button class="btn btn--secondary metro-btn" id="metro-faster">+5</button>
+        </div>
+        <div class="metro-presets">
+          <span>Hız önerileri:</span>
+          <button class="preset-btn" data-bpm="60">Largo (60)</button>
+          <button class="preset-btn" data-bpm="80">Andante (80)</button>
+          <button class="preset-btn" data-bpm="100">Moderato (100)</button>
+          <button class="preset-btn" data-bpm="120">Allegro (120)</button>
+          <button class="preset-btn" data-bpm="160">Presto (160)</button>
+        </div>
+      </div>
+
+      <div class="chord-exercise-panel">
+        <div class="cep-header">
+          <div class="cep-title">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+            <h3>Akor Geçiş Egzersizi</h3>
+          </div>
+          <label class="cep-toggle">
+            <input type="checkbox" id="chord-ex-toggle">
+            <span class="cep-toggle-slider"></span>
+          </label>
+        </div>
+        <div class="cep-body" id="cep-body">
+          <div class="cep-settings">
+            <div class="cep-setting-group">
+              <label class="cep-label">Progresyon</label>
+              <select class="cep-select" id="cep-progression">
+                <option value="pop">Em — Am — C — G (Pop)</option>
+                <option value="blues">E7 — A7 — B7 (Blues)</option>
+                <option value="jazz">Dm7 — G7 — Cmaj7 (II-V-I)</option>
+                <option value="rock">Am — F — C — G (Rock)</option>
+                <option value="beginner">G — C — D (Başlangıç)</option>
+              </select>
+            </div>
+            <div class="cep-setting-group">
+              <label class="cep-label">Ölçü başına vuruş</label>
+              <div class="cep-beats-row">
+                <button class="cep-beat-btn" data-beats="1">1</button>
+                <button class="cep-beat-btn" data-beats="2">2</button>
+                <button class="cep-beat-btn active" data-beats="4">4</button>
+              </div>
+            </div>
+          </div>
+          <div class="cep-display">
+            <div class="cep-chord-slot current">
+              <span class="cep-slot-label">ŞU AN</span>
+              <div class="cep-diagram" id="cep-current-svg"></div>
+              <span class="cep-chord-name" id="cep-current-name">—</span>
+            </div>
+            <div class="cep-arrow">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+            <div class="cep-chord-slot next">
+              <span class="cep-slot-label">SONRAKI</span>
+              <div class="cep-diagram" id="cep-next-svg"></div>
+              <span class="cep-chord-name" id="cep-next-name">—</span>
+            </div>
+          </div>
+          <div class="cep-progress" id="cep-progress">
+            <div class="cep-progress-bar" id="cep-progress-bar"></div>
+          </div>
+          <p class="cep-hint">Metronom başlayınca akorlar otomatik değişir. Sonraki akoru önceden bak, geçişi hazırla.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__content">
+        <div class="footer__brand">
+          <svg class="footer__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>
+          </svg>
+          Gitar Teorisi
+        </div>
+        <p class="footer__credit">Ted Greene'in <em>Chord Chemistry</em> kitabından ilham alınarak hazırlanmıştır.</p>
+        <p class="footer__note">Müzik bilgisi özgürce paylaşılmalıdır.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="src/js/app.js"></script>
+</body>
+</html>
